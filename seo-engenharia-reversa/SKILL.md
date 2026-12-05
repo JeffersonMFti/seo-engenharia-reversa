@@ -1,6 +1,6 @@
 ---
 name: seo-engenharia-reversa
-description: Engenharia reversa de SEO, AEO e GEO dos concorrentes, só com fontes gratuitas (busca do Google, sitemaps, HTML público e o Search Console do próprio site), e transforma o achado em plano e em páginas. Use quando o usuário quiser descobrir por que um concorrente aparece no Google ou nas respostas de IA, achar o termo que ele está perdendo, planejar posts de SEO, ou escrever páginas que o Google e o ChatGPT citem. Gatilhos: SEO dos concorrentes, engenharia reversa de SEO, AEO, GEO, por que o concorrente ranqueia, plano de conteúdo, posts de SEO, Search Console, IndexNow.
+description: Engenharia reversa de SEO, AEO e GEO dos concorrentes, só com fontes gratuitas (busca do Google, sitemaps, HTML público e o Search Console do próprio site), e transforma o achado em plano e em páginas. Use quando o usuário quiser descobrir por que um concorrente aparece no Google ou nas respostas de IA, achar o termo que ele está perdendo, planejar posts de SEO, ou escrever páginas que o Google e o ChatGPT citem. Gatilhos: SEO dos concorrentes, checagem técnica de SEO, nota de GEO baixa, engenharia reversa de SEO, AEO, GEO, por que o concorrente ranqueia, plano de conteúdo, posts de SEO, Search Console, IndexNow.
 ---
 
 # SEO por engenharia reversa (fontes gratuitas)
@@ -10,7 +10,8 @@ Um termo de busca e um site entram. Saem quatro coisas: onde o site está, quem 
 
 A ordem importa, e cada etapa explica a de cima:
 
-1. **Onde eu estou** (Search Console): sem isso não há antes e depois.
+1. **Onde eu estou** (checagem técnica e Search Console): o que impede o robô de chegar vem antes
+   de qualquer hipótese de conteúdo, e sem o Search Console não há antes e depois.
 2. **Quem ganha** (busca anônima): os 10 primeiros de cada termo.
 3. **Como eles montam o site** (sitemaps): quantas páginas, em que pastas, que série se repete.
 4. **Como são as páginas que ganham** (HTML): palavras, H2, tabela, FAQ, dado estruturado, data.
@@ -26,6 +27,11 @@ A ordem importa, e cada etapa explica a de cima:
   ferramenta paga de volume (Semrush, Ahrefs, DataForSEO): diga isso no relatório, uma vez.
 - **Rótulo honesto em cada achado:** "vimos" (com o link ou a saída do script) ou "palpite" (e
   em que ele se apoia).
+- **Falha técnica não é hipótese de conteúdo.** Página fora do ar, noindex, robots bloqueando,
+  canonical errado ou texto que só aparece com JavaScript se conserta em minutos e não precisa de
+  teste. Texto, formato e tamanho são hipóteses e levam semanas para se provar. No relatório, as
+  duas ficam em listas separadas, e a técnica vem primeiro: não adianta reescrever a página que o
+  robô não alcança.
 - **Só evidência pública.** Não crie conta, não preencha formulário, não fale com ninguém. Página
   bloqueada vira "bloqueada" na tabela, e segue.
 - **Poucas requisições, com calma.** Um site de cada vez, nada de varrer milhares de páginas.
@@ -35,7 +41,33 @@ A ordem importa, e cada etapa explica a de cima:
 
 ## Etapa 1 — Onde eu estou
 
-Peça ao usuário o Search Console (ou que ele abra a tela e cole). Anote, com o período:
+**Primeiro, a checagem técnica.** Rode `scripts/checar-tecnico.mjs` com o domínio e as páginas
+que importam (o pilar, a página de preço, as que vendem):
+
+```bash
+node scripts/checar-tecnico.mjs meusite.com.br blog/pilar preco
+```
+
+Ele confere:
+
+- as quatro portas de entrada (http e https, com e sem www): todas chegam no mesmo endereço,
+  com redirecionamento permanente (301 ou 308) e num salto só;
+- o robots.txt, lido pela norma, e quais robôs de busca e de IA ele barra;
+- o sitemap e o `llms.txt`;
+- em cada página: status, noindex, canonical apontando para outro lugar, se ela está no sitemap e
+  se o texto existe sem JavaScript.
+
+O que ele acusar abre o relatório, na lista de falhas técnicas. Se a saída for "nenhuma", diga
+isso: o problema é de conteúdo ou de autoridade.
+
+**Armadilha:** ferramentas de nota de SEO ou GEO que não seguem redirecionamento dão nota quase
+zero ao endereço sem www (ou sem https) e recomendam "criar blog" e "colocar schema" num site que
+já tem os dois. Antes de levar a sério a nota de uma ferramenta, rode-a no endereço oficial que
+esta checagem mostra.
+
+**Depois, o Search Console.** Peça ao usuário o Search Console (ou que ele abra a tela e cole).
+Use-o para priorizar: página com muita impressão e posição ruim é a primeira a mexer, antes de
+copiar a estrutura de quem já ranqueia. Anote, com o período:
 
 - cliques, impressões, CTR e posição média do site;
 - a **posição do termo principal** da categoria (o que o negócio vende). Costuma estar longe do

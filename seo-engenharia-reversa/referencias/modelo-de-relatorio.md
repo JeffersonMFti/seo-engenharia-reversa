@@ -4,7 +4,15 @@
 > Search Console de <site>. **Não há volume de busca nem visitas estimadas de concorrente**:
 > esses números pedem ferramenta paga e não foram inventados.
 
-## 1. Onde <site> está (Search Console, <período>)
+## 1. Onde <site> está
+
+**Falhas técnicas** (`checar-tecnico.mjs`, <data>). Consertam-se antes de qualquer conteúdo:
+
+- <falha e onde> — ou "nenhuma: o problema é de conteúdo ou de autoridade".
+- Endereço oficial: <https://...>. Portas que redirecionam: <lista>.
+- Robôs barrados no robots.txt: <lista ou "nenhum">.
+
+**Search Console** (<período>):
 
 - <cliques>, <impressões>, CTR <x>, posição média <y>.
 - Termo principal "<termo>": posição <n> (<impressões> impressões).

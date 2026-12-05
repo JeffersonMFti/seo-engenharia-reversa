@@ -55,6 +55,7 @@ seo-engenharia-reversa/
     formula-da-pagina.md        o esqueleto da página que ranqueia e é citada, e por que cada parte existe
     modelo-de-relatorio.md      o formato do relatório final
   scripts/
+    checar-tecnico.mjs          redirecionamento, robots, noindex, canonical, sitemap e texto sem JavaScript
     mapa-sitemap.mjs            conta e agrupa as páginas do concorrente pelo sitemap
     ler-paginas.mjs             mede palavras, H2, tabela, FAQ, schema e data de cada página
     indexnow.mjs                avisa o Bing (e, por ele, o ChatGPT e o Copilot) das páginas novas
@@ -63,6 +64,7 @@ seo-engenharia-reversa/
 Os scripts também funcionam sozinhos, sem o Claude:
 
 ```bash
+node seo-engenharia-reversa/scripts/checar-tecnico.mjs meusite.com.br blog/pilar preco
 node seo-engenharia-reversa/scripts/mapa-sitemap.mjs concorrente.com.br --filtro "white|revend"
 node seo-engenharia-reversa/scripts/ler-paginas.mjs https://concorrente.com.br/blog/post
 ```
@@ -91,8 +93,9 @@ foco: fontes gratuitas, o seu próprio site e a escrita das páginas.
 
 Cada etapa explica a de cima, e por isso nenhuma pode ser pulada:
 
-1. **Primeiro, onde você está.** Sem a posição de hoje no Search Console não existe "antes", e
-   nenhuma mudança se prova depois. Na prática, o termo principal costuma estar muito mais longe
+1. **Primeiro, onde você está.** Começa pela checagem técnica: página que o robô não alcança não
+   ranqueia, por melhor que seja o texto. Depois, o Search Console. Sem a posição de hoje não
+   existe "antes", e nenhuma mudança se prova depois. Na prática, o termo principal costuma estar muito mais longe
    do que o dono imagina. No caso que deu origem a esta skill, estava depois da 70ª posição, e
    quase todas as impressões vinham de um post de topo de funil, longe da venda.
 2. **Depois, quem ganha.** Os concorrentes de SEO raramente são os concorrentes comerciais. Quem
@@ -114,6 +117,17 @@ Cada etapa explica a de cima, e por isso nenhuma pode ser pulada:
 preencher lacuna com número plausível: "esse termo tem 2.400 buscas por mês". Sem ferramenta paga,
 esse número não existe. A skill obriga a escrever "não conferido" e a separar "vimos" (com link)
 de "palpite" (com o motivo). Um relatório honesto com buracos vale mais que um completo e falso.
+
+**Falha técnica separada de hipótese de conteúdo.** Redirecionamento quebrado, noindex, robots
+bloqueando ou texto que só aparece com JavaScript se conserta em minutos e não precisa de teste.
+Texto, formato e tamanho são hipóteses e levam semanas para se provar. Misturar as duas leva a
+reescrever uma página que o robô nem alcança. O sitemap e o HTML mostram o que existe, e o Search
+Console diz por onde começar: página com muita impressão e posição ruim vem antes de copiar a
+estrutura de quem já ranqueia. A ideia veio de uma resposta de
+[Matheus Santos](https://x.com/Matheus_Builder) no X, e o caso real apareceu no mesmo dia: uma
+ferramenta de nota de GEO deu 25 de 100 ao endereço sem "www" da Vetora, e 80 ao endereço oficial.
+Ela não seguia o redirecionamento, e por isso recomendava "criar um blog" a um site com mais de 90
+posts.
 
 **A resposta curta no topo (40 a 60 palavras).** É o trecho que o Google usa no destaque e na
 resposta de IA, e o que o ChatGPT e o Perplexity recortam para citar. Ela precisa fazer sentido
